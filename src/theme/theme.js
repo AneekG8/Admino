@@ -1,5 +1,5 @@
 import { createTheme } from '@mui/material/styles';
-import { lightThemePalette, darkThemePalette } from './palette';
+import { lightThemeColors, darkThemeColors } from './palette';
 import { typography } from './typography';
 import { createContext, useContext, useState } from 'react';
 
@@ -8,12 +8,12 @@ export const getTheme = (mode) =>
   createTheme({
     palette: {
       mode,
-      ...(mode === 'light' ? lightThemePalette : darkThemePalette),
+      ...(mode === 'light' ? lightThemeColors : darkThemeColors),
     },
     typography,
   });
 
-export const ColorModeContext = createContext('light');
+export const ColorModeContext = createContext();
 
 export const useColorModeContext = () => {
   const context = useContext(ColorModeContext);
