@@ -54,6 +54,9 @@ export const darkThemeColors = {
     800: '#2a2d64',
     900: '#151632',
   },
+  background: {
+    default: '#141b2d',
+  },
 };
 
 export const lightThemeColors = {
@@ -111,6 +114,9 @@ export const lightThemeColors = {
     700: '#a4a9fc',
     800: '#c3c6fd',
     900: '#e1e2fe',
+  },
+  background: {
+    default: '#fcfcfc',
   },
 };
 

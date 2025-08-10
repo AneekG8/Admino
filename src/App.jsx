@@ -4,6 +4,7 @@ import { getTheme } from './theme/theme';
 import { useColorMode } from './theme/theme';
 import CssBaseline from '@mui/material/CssBaseline';
 import Topbar from './components/Topbar';
+import Sidebar from './components/Sidebar/Sidebar';
 
 const App = () => {
   const { mode, toggleColorMode } = useColorMode();
@@ -13,6 +14,7 @@ const App = () => {
       <ThemeProvider theme={getTheme(mode)}>
         <CssBaseline />
         <div className="app">
+          <Sidebar />
           <div className="main">
             <Topbar />
           </div>

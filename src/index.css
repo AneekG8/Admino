@@ -10,6 +10,15 @@
   scrollbar-color: #888 #e0e0e0;
 }
 
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.main {
+  width: 100%;
+}
+
 ::webkit-scrollbar {
   width: 10px;
 }

@@ -26,7 +26,7 @@ export const useColorModeContext = () => {
 };
 
 export const useColorMode = () => {
-  const [mode, setMode] = useState('light');
+  const [mode, setMode] = useState('dark');
 
   const toggleColorMode = () => {
     setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
