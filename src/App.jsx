@@ -7,14 +7,14 @@ import Topbar from './components/Topbar';
 
 const App = () => {
   const { mode, toggleColorMode } = useColorMode();
-  
+
   return (
     <ColorModeContext.Provider value={{ mode, toggleColorMode }}>
       <ThemeProvider theme={getTheme(mode)}>
-        <CssBaseline/>
+        <CssBaseline />
         <div className="app">
           <div className="main">
-            <Topbar/>
+            <Topbar />
           </div>
         </div>
       </ThemeProvider>
