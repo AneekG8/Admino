@@ -23,21 +23,15 @@ import Pie from '../../features/pie/Pie';
 import Line from '../../features/line/Line';
 import Geography from '../../features/geography/Geography';
 
-export const routes = [
-  {
-    link: '/',
-    title: 'Dashboard',
-    subTitle: 'Welcome to your dashboard',
-    Icon: HomeOutlinedIcon,
-    Component: Dashboard,
-  },
-  {
-    link: '/dashboard',
-    title: 'Dashboard',
-    subTitle: 'Welcome to your dashboard',
-    Icon: HomeOutlinedIcon,
-    Component: Dashboard,
-  },
+export const dashboardRoute = {
+  link: '/dashboard',
+  title: 'Dashboard',
+  subTitle: 'Welcome to your dashboard',
+  Icon: HomeOutlinedIcon,
+  Component: Dashboard,
+};
+
+export const dataRoutes = [
   {
     link: '/team',
     title: 'Manage Team',
@@ -59,6 +53,8 @@ export const routes = [
     Icon: ReceiptOutlinedIcon,
     Component: Invoices,
   },
+];
+export const pagesRoutes = [
   {
     link: '/form',
     title: 'Profile Form',
@@ -80,6 +76,8 @@ export const routes = [
     Icon: HelpOutlineOutlinedIcon,
     Component: FAQ,
   },
+];
+export const chartsRoutes = [
   {
     link: '/bar',
     title: 'Bar Chart',
@@ -108,4 +106,18 @@ export const routes = [
     Icon: MapOutlinedIcon,
     Component: Geography,
   },
+];
+
+export const routes = [
+  {
+    link: '/',
+    title: 'Dashboard',
+    subTitle: 'Welcome to your dashboard',
+    Icon: HomeOutlinedIcon,
+    Component: Dashboard,
+  },
+  dashboardRoute,
+  ...dataRoutes,
+  ...pagesRoutes,
+  ...chartsRoutes,
 ];
