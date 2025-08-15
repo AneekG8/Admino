@@ -6,7 +6,7 @@ import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
-import { useColorModeContext } from '../theme/theme';
+import { useColorModeContext } from '../../theme/theme';
 
 const Topbar = () => {
   const theme = useTheme();

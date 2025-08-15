@@ -3,7 +3,7 @@ import { ThemeProvider } from '@emotion/react';
 import { getTheme } from './theme/theme';
 import { useColorMode } from './theme/theme';
 import CssBaseline from '@mui/material/CssBaseline';
-import Topbar from './components/Topbar';
+import Topbar from './components/Topbar/Topbar';
 import Sidebar from './components/Sidebar/Sidebar';
 
 const App = () => {
