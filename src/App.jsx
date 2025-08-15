@@ -1,10 +1,11 @@
-import { ColorModeContext } from './theme/theme';
+import { ColorModeContext, getTheme, useColorMode } from './theme/theme';
 import { ThemeProvider } from '@emotion/react';
-import { getTheme } from './theme/theme';
-import { useColorMode } from './theme/theme';
 import CssBaseline from '@mui/material/CssBaseline';
+import { Routes, Route } from 'react-router';
 import Topbar from './components/Topbar/Topbar';
 import Sidebar from './components/Sidebar/Sidebar';
+import PageWrapper from './pages/PageWrapper/PageWrapper';
+import { routes } from './pages/utils/routes';
 
 const App = () => {
   const { mode, toggleColorMode } = useColorMode();
@@ -17,6 +18,15 @@ const App = () => {
           <Sidebar />
           <div className="main">
             <Topbar />
+            <Routes>
+              {routes.map(({ link, ...props }) => (
+                <Route
+                  key={link}
+                  path={link}
+                  element={<PageWrapper {...props} />}
+                />
+              ))}
+            </Routes>
           </div>
         </div>
       </ThemeProvider>
