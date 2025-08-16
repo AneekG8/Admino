@@ -1,7 +1,7 @@
 import { Box, useTheme } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 
-const CustomDataGrid = ({ sx, ...dataGridProps }) => {
+const CustomDataGrid = ({ sx, rows, columns, ...dataGridProps }) => {
   const theme = useTheme();
   return (
     <Box
@@ -10,9 +10,12 @@ const CustomDataGrid = ({ sx, ...dataGridProps }) => {
         '& .MuiDataGrid-root': {
           border: 'none',
         },
+        '& .MuiDataGrid-filler': {
+          borderBottom: 'none !important',
+        },
         '& .MuiDataGrid-columnHeaders .MuiDataGrid-columnHeader': {
           backgroundColor: theme.palette.blueAccent[700],
-          borderBottom: 'none',
+          borderBottom: 'none !important',
         },
         '& .MuiDataGrid-row .MuiDataGrid-cell': {
           borderTop: 'none',
@@ -31,7 +34,7 @@ const CustomDataGrid = ({ sx, ...dataGridProps }) => {
         ...sx,
       }}
     >
-      <DataGrid {...dataGridProps} />
+      <DataGrid rows={rows} columns={columns} {...dataGridProps} />
     </Box>
   );
 };

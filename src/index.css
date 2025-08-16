@@ -34,3 +34,7 @@
 ::webkit-scrollbar-thumb:hover {
   background-color: #555;
 }
+
+.MuiDataGrid-columnsManagement .Mui-checked .MuiSvgIcon-root {
+  color: #3da58a;
+}
