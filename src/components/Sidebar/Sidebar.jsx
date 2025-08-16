@@ -38,6 +38,7 @@ const NavItem = ({
       </Typography>
       {menuItems.map((item) => (
         <MenuItem
+          key={item.title}
           href={item.link}
           icon={<item.Icon />}
           rootStyles={{
