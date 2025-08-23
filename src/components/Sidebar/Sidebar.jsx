@@ -4,7 +4,6 @@ import {
   Sidebar as ProSidebar,
   MenuItem,
   sidebarClasses,
-  SubMenu,
 } from 'react-pro-sidebar';
 import { useTheme } from '@emotion/react';
 import MenuIcon from '@mui/icons-material/Menu';
