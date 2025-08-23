@@ -1,5 +1,5 @@
 import { Box, List, ListItem, ListItemText, Typography } from '@mui/material';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
@@ -10,7 +10,8 @@ import { formatDate } from '@fullcalendar/core/index.js';
 
 const Calendar = () => {
   const theme = useTheme();
-  const [currentEvents, setCurrentEvents] = useState([]);
+  const [currentEvents, setCurrentEvents] = useState( JSON.parse(localStorage.getItem("events")) || []);
+  
   const handleDateSelect = (selected) => {
     const title = prompt('Please enter a new title for your event');
     const calendarApi = selected.view.calendar;
@@ -36,7 +37,16 @@ const Calendar = () => {
       selected.event.remove();
     }
   };
+
+  useEffect(() => {
+    setCurrentEvents(JSON.parse(localStorage.getItem("events")) || []);
+  }, []);
   
+
+  useEffect(() => {
+    localStorage.setItem("events", JSON.stringify(currentEvents));
+  }, [currentEvents]);
+
   return (
     <Box display="flex" gap={2} >
       {/* Events List */}
@@ -86,6 +96,7 @@ const Calendar = () => {
           select={handleDateSelect}
           eventClick={handleEventClick}
           eventsSet={setCurrentEvents}
+          initialEvents={currentEvents}
         />
       </Box>
     </Box>
