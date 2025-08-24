@@ -1,42 +1,11 @@
-import { useTheme } from "@mui/material";
-import { ResponsiveBar } from "@nivo/bar";
 import { mockBarData as data } from "../../data/mockData";
+import CustomChart from "../CustomChart/CustomChart";
 
 const BarChart = ({ isDashboard = false }) => {
-  const theme = useTheme();
-
   return (
-    <ResponsiveBar
+    <CustomChart 
+      type="bar" 
       data={data}
-      theme={{
-        // added
-        axis: {
-          domain: {
-            line: {
-              stroke: theme.palette.grey[100],
-            },
-          },
-          legend: {
-            text: {
-              fill: theme.palette.grey[100],
-            },
-          },
-          ticks: {
-            line: {
-              stroke: theme.palette.grey[100],
-              strokeWidth: 1,
-            },
-            text: {
-              fill: theme.palette.grey[100],
-            },
-          },
-        },
-        legends: {
-          text: {
-            fill: theme.palette.grey[100],
-          },
-        },
-      }}
       keys={["hot dog", "burger", "sandwich", "kebab", "fries", "donut"]}
       indexBy="country"
       margin={{ top: 50, right: 130, bottom: 50, left: 60 }}
@@ -105,7 +74,7 @@ const BarChart = ({ isDashboard = false }) => {
           itemWidth: 100,
           itemHeight: 20,
           itemDirection: "left-to-right",
-        //   itemOpacity: 0.85,
+          // itemOpacity: 0.85,
           symbolSize: 20,
           effects: [
             {
@@ -120,7 +89,7 @@ const BarChart = ({ isDashboard = false }) => {
       role="application"
       barAriaLabel={function (e) {
         return e.id + ": " + e.formattedValue + " in country: " + e.indexValue;
-      }}
+      }} 
     />
   );
 };
