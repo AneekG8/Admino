@@ -5,7 +5,7 @@ import CustomChart from "../CustomChart/CustomChart";
 const PieChart = () => {
   const theme = useTheme();
   return (
-    <CustomChart
+    <CustomChart 
       type="pie"
       data={mockPieData}
       margin={{ top: 40, right: 80, bottom: 80, left: 80 }}
