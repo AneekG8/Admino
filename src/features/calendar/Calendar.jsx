@@ -7,25 +7,19 @@ import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
 import { useTheme } from '@mui/material';
 import { formatDate } from '@fullcalendar/core/index.js';
+import AddEventModal from './components/AddEventModal';
 
 const Calendar = () => {
   const theme = useTheme();
   const [currentEvents, setCurrentEvents] = useState( JSON.parse(localStorage.getItem("events")) || []);
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
   
   const handleDateSelect = (selected) => {
-    const title = prompt('Please enter a new title for your event');
     const calendarApi = selected.view.calendar;
     calendarApi.unselect();
-
-    if (title) {
-      calendarApi.addEvent({
-        id: `${selected.dateStr}-${title}`,
-        title,
-        start: selected.startStr,
-        end: selected.endStr,
-        allDay: selected.allDay,
-      });
-    }
+    setSelectedDate(selected);
+    setIsAddEventModalOpen(true);
   };
 
   const handleEventClick = (selected) => {
@@ -37,6 +31,19 @@ const Calendar = () => {
       selected.event.remove();
     }
   };
+
+  const handleAddEvent = (title) => {
+    const calendarApi = selectedDate.view.calendar;
+    if (title) {
+      calendarApi.addEvent({
+        id: `${selectedDate.dateStr}-${title}`,
+        title,
+        start: selectedDate.startStr,
+        end: selectedDate.endStr,
+        allDay: selectedDate.allDay,
+      });
+    }
+  }
 
   useEffect(() => {
     setCurrentEvents(JSON.parse(localStorage.getItem("events")) || []);
@@ -99,6 +106,20 @@ const Calendar = () => {
           initialEvents={currentEvents}
         />
       </Box>
+      <AddEventModal open={isAddEventModalOpen} 
+        onClose={() => {
+          setIsAddEventModalOpen(false);
+          setSelectedDate(null);
+        }}
+        buttonProps={{
+          confirm: {
+            onClick: (title) => {
+              handleAddEvent(title);
+              setIsAddEventModalOpen(false);
+              setSelectedDate(null);
+            }
+          }
+      }} />
     </Box>
   );
 };

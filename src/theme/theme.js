@@ -11,6 +11,16 @@ export const getTheme = (mode) =>
       ...(mode === 'light' ? lightThemeColors : darkThemeColors),
     },
     typography,
+    components: {
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            textDecoration: 'none',
+            borderRadius: '4px',
+          },
+        },
+      },
+    },
   });
 
 export const ColorModeContext = createContext();
