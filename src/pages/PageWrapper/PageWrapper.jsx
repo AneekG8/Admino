@@ -4,9 +4,11 @@ import Header from '../../components/Header/Header';
 // eslint-disable-next-line no-unused-vars
 const PageWrapper = ({ title, subTitle, Component }) => {
   return (
-    <Box m={3}>
+    <Box m={3} flex={1} sx={{ display: 'flex', flexDirection: 'column',overflow:'hidden' }}>
       <Header title={title} subTitle={subTitle} />
-      <Component />
+      <main style={{ overflow: 'auto', flex: 1 }}>
+        <Component />
+      </main>
     </Box>
   );
 };

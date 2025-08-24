@@ -20,6 +20,7 @@ export const darkThemeColors = {
     700: '#0c101b',
     800: '#080b12',
     900: '#040509',
+    main: '#141b2d',
   },
   greenAccent: {
     100: '#dbf5ee',
@@ -81,6 +82,7 @@ export const lightThemeColors = {
     700: '#727681',
     800: '#a1a4ab',
     900: '#d0d1d5',
+    main: '#040509',
   },
   greenAccent: {
     100: '#0f2922',

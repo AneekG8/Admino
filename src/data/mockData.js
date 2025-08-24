@@ -1281,3 +1281,96 @@ export const mockGeographyData = [
     value: 171135,
   },
 ];
+
+export const faqData = [
+  {
+    id: 1,
+    question: 'How do I reset my admin password?',
+    answer:
+      'To reset your admin password, go to the login page and click "Forgot Password". Enter your email address and you will receive a reset link within 5-10 minutes. If you don\'t receive the email, check your spam folder or contact support at admin@company.com.',
+  },
+  {
+    id: 2,
+    question: 'How can I manage user permissions and access levels?',
+    answer:
+      'Navigate to the Team Management section from the sidebar. Here you can view all users and their current access levels (Admin, Manager, User). Click on any user to edit their permissions. Admins have full access, Managers can view and edit most data, while Users have read-only access to assigned sections.',
+  },
+  {
+    id: 3,
+    question: 'How do I export data from the dashboard?',
+    answer:
+      'Most data tables include an export button in the top-right corner. You can export data in CSV, Excel, or PDF formats. For invoices, go to the Invoices section and use the "Export All" or "Export Selected" options. Large datasets may take a few minutes to process.',
+  },
+  {
+    id: 4,
+    question: 'Why are my charts not displaying correctly?',
+    answer:
+      'Chart display issues are usually caused by browser cache or insufficient data. Try refreshing your browser (Ctrl+F5 or Cmd+Shift+R). Ensure you have data for the selected date range. Charts require at least 3 data points to render properly. If issues persist, try switching to a different browser or contact technical support.',
+  },
+  {
+    id: 5,
+    question: 'How do I create and schedule events in the calendar?',
+    answer:
+      'Click on any date in the Calendar section to create a new event. Fill in the event title, description, start/end times, and attendees. To schedule recurring events, use the "Repeat" option and select your preferred frequency (daily, weekly, monthly). Events can be edited or deleted by clicking on them in the calendar view.',
+  },
+  {
+    id: 6,
+    question: 'How can I customize the dashboard theme and layout?',
+    answer:
+      'Access theme settings from the gear icon in the top navigation bar. You can switch between light and dark modes, change the primary color scheme, and adjust the sidebar layout. Your preferences are automatically saved to your user profile and will persist across browser sessions.',
+  },
+  {
+    id: 7,
+    question: 'What should I do if data is not syncing properly?',
+    answer:
+      "Data sync issues can occur due to poor internet connectivity or server maintenance. First, check your internet connection. Try refreshing the page or logging out and back in. If specific data isn't updating, check the last sync time shown at the bottom of the page. For persistent issues, contact support with the error message details.",
+  },
+  {
+    id: 8,
+    question: 'How do I generate and customize reports?',
+    answer:
+      'Go to the Reports section and select the type of report you need (financial, user activity, performance metrics). Choose your date range, filters, and format preferences. Reports can be scheduled to run automatically and sent to your email. Custom report templates can be created and saved for future use.',
+  },
+  {
+    id: 9,
+    question: 'Can I integrate third-party applications with this dashboard?',
+    answer:
+      'Yes, the dashboard supports various integrations through our API. Popular integrations include CRM systems, email marketing tools, payment processors, and analytics platforms. Contact your system administrator or check the Integrations section in settings for available options and setup instructions.',
+  },
+  {
+    id: 10,
+    question: 'How do I manage notifications and alert preferences?',
+    answer:
+      'Navigate to Settings > Notifications to customize your alert preferences. You can enable/disable email notifications, desktop notifications, and SMS alerts for different activities like new invoices, user registrations, system updates, and data changes. Set your notification frequency to avoid being overwhelmed.',
+  },
+  {
+    id: 11,
+    question: 'What are the system requirements and browser compatibility?',
+    answer:
+      'The dashboard works best on modern browsers: Chrome (v90+), Firefox (v88+), Safari (v14+), and Edge (v90+). Minimum screen resolution of 1024x768 is recommended. JavaScript must be enabled, and we recommend at least 4GB RAM for optimal performance when handling large datasets.',
+  },
+  {
+    id: 12,
+    question: 'How do I backup and restore dashboard data?',
+    answer:
+      'Automatic backups are performed daily at 2 AM EST. To manually backup data, go to Settings > Data Management > Backup. You can export all data or select specific modules. Restore options are available for the last 30 days of backups. For older backups or specific restore needs, contact technical support.',
+  },
+  {
+    id: 13,
+    question: 'How can I track user activity and audit logs?',
+    answer:
+      'The Activity Log section shows all user actions, login attempts, data changes, and system events. You can filter logs by user, date range, action type, or IP address. Audit trails are maintained for compliance purposes and can be exported for security reviews. Log retention period is 90 days by default.',
+  },
+  {
+    id: 14,
+    question: 'What mobile access options are available?',
+    answer:
+      'The dashboard is responsive and works on mobile browsers. For better mobile experience, we recommend using tablets with screen sizes 10" or larger. Key features like viewing reports, checking notifications, and basic data entry are optimized for mobile. A dedicated mobile app is planned for future release.',
+  },
+  {
+    id: 15,
+    question: 'How do I contact support and what response times can I expect?',
+    answer:
+      'Support is available through multiple channels: email (support@company.com), live chat (during business hours 9 AM - 6 PM EST), and phone (+1-800-SUPPORT). Response times: Critical issues - 2 hours, High priority - 8 hours, Normal requests - 24 hours. Emergency support is available 24/7 for enterprise customers.',
+  },
+];
