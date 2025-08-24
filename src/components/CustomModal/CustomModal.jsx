@@ -17,17 +17,20 @@ const CustomModal = ({open,onClose,title,children,buttonProps: {confirm:{
         minHeight: "250px",
       }
     }}>
-        <DialogTitle>
-          <Typography variant="h3">{title}</Typography>
+        <DialogTitle variant="h3" >
+            {title}
         </DialogTitle>
         <DialogContent>
             {children}
         </DialogContent>
         <DialogActions>
-            <Button type="submit" variant="contained" sx={{backgroundColor: theme.palette.greenAccent[500]}} onClick={confirmOnClick}>{confirmText || 'Confirm'}</Button>
-            <Button variant="contained" sx={{backgroundColor: theme.palette.grey[500]}} onClick={() => {
+            <Button type="submit" variant="contained" sx={{backgroundColor: theme.palette.greenAccent[500]}} onClick={() => {
+              confirmOnClick?.();
               onClose?.();
+            }}>{confirmText || 'Confirm'}</Button>
+            <Button variant="contained" sx={{backgroundColor: theme.palette.grey[500]}} onClick={() => {
               cancelOnClick?.();
+              onClose?.();
             }}>{cancelText || 'Cancel'}</Button>
         </DialogActions>
     </Dialog>

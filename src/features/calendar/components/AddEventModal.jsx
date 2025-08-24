@@ -1,12 +1,11 @@
-import { InputBase, TextField } from '@mui/material';
 import CustomModal from '../../../components/CustomModal/CustomModal';
 import { useEffect, useRef, useState } from 'react';
+import { InputBase } from '@mui/material';
 
 const AddEventModal = (props) => {
     const [title, setTitle] = useState('');
     const inputRef = useRef(null);
 
-    //TODO: not working
     useEffect(() => {
         if (props.open) {
             inputRef.current?.focus?.();
@@ -18,39 +17,42 @@ const AddEventModal = (props) => {
             confirm: {
                 onClick: () => {
                     setTitle('');
-                    props.buttonProps.confirm.onClick(title);
+                    props.buttonProps?.confirm?.onClick?.(title);
                 }
             },
             cancel: {
                 onClick: () => {
                     setTitle('');
-                    props.buttonProps.cancel.onClick();
+                    props.buttonProps?.cancel?.onClick?.();
                 }
             }
         }}>
-            <InputBase
-                fullWidth
-                sx={{
-                    border: "1px solid #ccc",
-                    borderRadius: "4px",
-                    padding: "8px",
-                    fontSize: "16px",
-                }}
-                placeholder="Enter the title of the event"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                inputRef={inputRef}
-                onSubmit={() => {
-                    props.buttonProps.confirm.onClick(title);
-                }}
-                onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        setTitle('');
-                        props.buttonProps.confirm.onClick(title);
-                    }
-                }}
-            />
+                <InputBase
+                    fullWidth
+                    sx={{
+                        backgroundColor: "transparent",
+                        borderBottom: "1px solid #ccc",
+                        color: "white",
+                        width: "100%",
+                        outline: "none",
+                        padding: "8px",
+                        fontSize: "16px",
+                    }}
+                    autoFocus
+                    type="text"
+                    value={title}
+                    placeholder="Enter the title of the event"
+                    onChange={(e) => setTitle(e.target.value)}
+                    ref={inputRef}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            setTitle('');
+                            props.buttonProps?.confirm?.onClick?.(title);
+                            props.onClose?.();
+                        }
+                    }}
+                />
         </CustomModal>
     )
 }

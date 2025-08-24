@@ -8,12 +8,14 @@ import listPlugin from '@fullcalendar/list';
 import { useTheme } from '@mui/material';
 import { formatDate } from '@fullcalendar/core/index.js';
 import AddEventModal from './components/AddEventModal';
+import ConfirmDeleteEventModal from './components/ConfirmDeleteEventModal';
 
 const Calendar = () => {
   const theme = useTheme();
   const [currentEvents, setCurrentEvents] = useState( JSON.parse(localStorage.getItem("events")) || []);
   const [selectedDate, setSelectedDate] = useState(null);
   const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
+  const [isConfirmDeleteEventModalOpen, setIsConfirmDeleteEventModalOpen] = useState(false);
   
   const handleDateSelect = (selected) => {
     const calendarApi = selected.view.calendar;
@@ -23,13 +25,8 @@ const Calendar = () => {
   };
 
   const handleEventClick = (selected) => {
-    if (
-      window.confirm(
-        `Are you sure you want to delete the event '${selected.event.title}'`
-      )
-    ) {
-      selected.event.remove();
-    }
+    setSelectedDate(selected);
+    setIsConfirmDeleteEventModalOpen(true);
   };
 
   const handleAddEvent = (title) => {
@@ -43,6 +40,10 @@ const Calendar = () => {
         allDay: selectedDate.allDay,
       });
     }
+  }
+
+  const handleDeleteEvent = () => {
+    selectedDate.event.remove();
   }
 
   useEffect(() => {
@@ -106,20 +107,35 @@ const Calendar = () => {
           initialEvents={currentEvents}
         />
       </Box>
-      <AddEventModal open={isAddEventModalOpen} 
+      {
+        isAddEventModalOpen && 
+        <AddEventModal open={isAddEventModalOpen} 
+          onClose={() => {
+            setIsAddEventModalOpen(false);
+            setSelectedDate(null);
+          }}
+          buttonProps={{
+            confirm: {
+              onClick: (title) => {
+                handleAddEvent(title);
+              }
+            }
+          }} 
+        />
+      }
+      <ConfirmDeleteEventModal open={isConfirmDeleteEventModalOpen} 
         onClose={() => {
-          setIsAddEventModalOpen(false);
+          setIsConfirmDeleteEventModalOpen(false);
           setSelectedDate(null);
         }}
         buttonProps={{
           confirm: {
-            onClick: (title) => {
-              handleAddEvent(title);
-              setIsAddEventModalOpen(false);
-              setSelectedDate(null);
+            onClick: () => {
+              handleDeleteEvent();
             }
           }
-      }} />
+        }}
+      />
     </Box>
   );
 };
