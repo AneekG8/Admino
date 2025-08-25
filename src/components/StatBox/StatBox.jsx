@@ -21,7 +21,7 @@ const StatBox = ({ title, subtitle, icon, progress, increase }) => {
           <CustomCircularProgress progress={progress} />
         </Box>
       </Box>
-      <Box display="flex" justifyContent="space-between" mt="2px">
+      <Box display="flex" justifyContent="space-between" mt={1}>
         <Typography variant="h5" sx={{ color: theme.palette.greenAccent[500] }}>
           {subtitle}
         </Typography>
