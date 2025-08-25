@@ -12,6 +12,9 @@ const HeaderRightComponent = () => {
       fontSize: "14px",
       fontWeight: "bold",
       padding: "8px 16px",
+      "&:hover": {
+        backgroundColor: theme.palette.blueAccent[700],
+      },
     }}>
       <DownloadOutlined />
       <Typography>Download Reports</Typography>
