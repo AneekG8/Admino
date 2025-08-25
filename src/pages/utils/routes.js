@@ -22,6 +22,7 @@ import Bar from '../../features/bar/Bar';
 import Pie from '../../features/pie/Pie';
 import Line from '../../features/line/Line';
 import Geography from '../../features/geography/Geography';
+import HeaderRightComponent from '../../features/dashboard/components/HeaderRightComponent';
 
 export const dashboardRoute = {
   link: '/dashboard',
@@ -29,6 +30,14 @@ export const dashboardRoute = {
   subTitle: 'Welcome to your dashboard',
   Icon: HomeOutlinedIcon,
   Component: Dashboard,
+  headerProps: {
+    RightComponent: HeaderRightComponent,
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+  },
 };
 
 export const dataRoutes = [
