@@ -36,10 +36,14 @@ export const useColorModeContext = () => {
 };
 
 export const useColorMode = () => {
-  const [mode, setMode] = useState('dark');
+  const [mode, setMode] = useState(localStorage.getItem('theme') || 'dark');
 
   const toggleColorMode = () => {
-    setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
+    setMode((prevMode) => {
+      const newMode = prevMode === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', newMode);
+      return newMode;
+    });
   };
 
   return { mode, toggleColorMode };

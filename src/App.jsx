@@ -1,7 +1,7 @@
 import { ColorModeContext, getTheme, useColorMode } from './theme/theme';
 import { ThemeProvider } from '@emotion/react';
 import CssBaseline from '@mui/material/CssBaseline';
-import { Routes, Route, Navigate } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Topbar from './components/Topbar/Topbar';
 import Sidebar from './components/Sidebar/Sidebar';
 import PageWrapper from './pages/PageWrapper/PageWrapper';

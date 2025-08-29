@@ -11,7 +11,7 @@ import { IconButton } from '@mui/material';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import { sideBarList } from './utils/sideBarList';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 const NavItem = ({
   title,
   // eslint-disable-next-line no-unused-vars
@@ -23,6 +23,7 @@ const NavItem = ({
 }) => {
   const theme = useTheme();
   const location = useLocation();
+  const navigate = useNavigate();
   const pathname = location.pathname;
 
   return isSubmenu ? (
@@ -41,7 +42,7 @@ const NavItem = ({
       {menuItems.map((item) => (
         <MenuItem
           key={item.title}
-          href={item.link}
+          onClick={() => navigate(item.link)}
           icon={<item.Icon />}
           active={pathname === item.link}
           rootStyles={{
@@ -65,7 +66,7 @@ const NavItem = ({
     </>
   ) : (
     <MenuItem
-      href={link}
+      onClick={() => navigate(link)}
       icon={<Icon />}
       active={pathname === link}
       rootStyles={{
