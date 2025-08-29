@@ -10,6 +10,9 @@ import {
 import StatBox from '../../components/StatBox/StatBox';
 import LineChart from '../../components/LineChart/LineChart';
 import { mockTransactions } from '../../data/mockData';
+import CusrtomCircularProgress from '../../components/CustomCircularProgress/CustomCircularProgress';
+import BarChart from '../../components/BarChart/BarChart';
+import GeographyChart from '../../components/GeographyChart/GeographyChart';
 
 const Dashboard = () => {
   const theme = useTheme();
@@ -105,6 +108,7 @@ const Dashboard = () => {
           }
         />
       </Box>
+
       {/* Row 2 */}
       <Box
         gridColumn="span 8"
@@ -200,6 +204,65 @@ const Dashboard = () => {
             </Box>
           </Box>
         ))}
+      </Box>
+
+      {/* Row 3 */}
+      <Box
+        gridColumn="span 4"
+        gridRow="span 2"
+        backgroundColor={theme.palette.primary[400]}
+        p={2}
+      >
+        <Typography variant="h5" fontWeight={600}>
+          Campaign
+        </Typography>
+        <Box
+          mt={4}
+          display={'flex'}
+          flexDirection={'column'}
+          alignItems={'center'}
+        >
+          <CusrtomCircularProgress size={125} />
+          <Typography
+            variant="h4"
+            fontWeight={600}
+            color={theme.palette.greenAccent[500]}
+            mt={2}
+          >
+            $48,352 revenue generated
+          </Typography>
+          <Typography mt={1}>
+            Includes extra misc expenditures and costs
+          </Typography>
+        </Box>
+      </Box>
+
+      <Box
+        gridColumn="span 4"
+        gridRow="span 2"
+        backgroundColor={theme.palette.primary[400]}
+        p={2}
+      >
+        <Typography variant="h5" fontWeight={600}>
+          Sales Quantity
+        </Typography>
+        <Box mt={2} height={250}>
+          <BarChart isDashboard={true} />
+        </Box>
+      </Box>
+
+      <Box
+        gridColumn="span 4"
+        gridRow="span 2"
+        backgroundColor={theme.palette.primary[400]}
+        p={2}
+      >
+        <Typography variant="h5" fontWeight={600}>
+          Geography Based Sales
+        </Typography>
+        <Box mt={2} height={250}>
+          <GeographyChart isDashboard={true} />
+        </Box>
       </Box>
     </Box>
   );
