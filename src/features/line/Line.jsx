@@ -1,5 +1,5 @@
-import LineChart from "../../components/LineChart/LineChart";
-import { Box } from "@mui/material";
+import LineChart from '../../components/LineChart/LineChart';
+import { Box } from '@mui/material';
 
 const Line = () => {
   return (

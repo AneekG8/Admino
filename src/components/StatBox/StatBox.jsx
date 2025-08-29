@@ -1,5 +1,5 @@
-import { Box, Typography, useTheme } from "@mui/material";
-import CustomCircularProgress from "../CustomCircularProgress/CustomCircularProgress";
+import { Box, Typography, useTheme } from '@mui/material';
+import CustomCircularProgress from '../CustomCircularProgress/CustomCircularProgress';
 
 const StatBox = ({ title, subtitle, icon, progress, increase }) => {
   const theme = useTheme();

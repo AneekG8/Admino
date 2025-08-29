@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { useTheme } from '@emotion/react';
 
-const Header = ({ title, subTitle,RightComponent, sx}) => {
+const Header = ({ title, subTitle, RightComponent, sx }) => {
   const theme = useTheme();
   return (
     <Box mb={2} sx={sx}>
@@ -17,9 +17,7 @@ const Header = ({ title, subTitle,RightComponent, sx}) => {
           {subTitle}
         </Typography>
       </Box>
-      <Box>
-        {RightComponent && <RightComponent />}
-      </Box>
+      <Box>{RightComponent && <RightComponent />}</Box>
     </Box>
   );
 };

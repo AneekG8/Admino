@@ -12,11 +12,14 @@ import ConfirmDeleteEventModal from './components/ConfirmDeleteEventModal';
 
 const Calendar = () => {
   const theme = useTheme();
-  const [currentEvents, setCurrentEvents] = useState( JSON.parse(localStorage.getItem("events")) || []);
+  const [currentEvents, setCurrentEvents] = useState(
+    JSON.parse(localStorage.getItem('events')) || []
+  );
   const [selectedDate, setSelectedDate] = useState(null);
   const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
-  const [isConfirmDeleteEventModalOpen, setIsConfirmDeleteEventModalOpen] = useState(false);
-  
+  const [isConfirmDeleteEventModalOpen, setIsConfirmDeleteEventModalOpen] =
+    useState(false);
+
   const handleDateSelect = (selected) => {
     const calendarApi = selected.view.calendar;
     calendarApi.unselect();
@@ -40,48 +43,60 @@ const Calendar = () => {
         allDay: selectedDate.allDay,
       });
     }
-  }
+  };
 
   const handleDeleteEvent = () => {
     selectedDate.event.remove();
-  }
+  };
 
   useEffect(() => {
-    setCurrentEvents(JSON.parse(localStorage.getItem("events")) || []);
+    setCurrentEvents(JSON.parse(localStorage.getItem('events')) || []);
   }, []);
-  
 
   useEffect(() => {
-    localStorage.setItem("events", JSON.stringify(currentEvents));
+    localStorage.setItem('events', JSON.stringify(currentEvents));
   }, [currentEvents]);
 
   return (
-    <Box display="flex" gap={2} >
+    <Box display="flex" gap={2}>
       {/* Events List */}
-      <Box flex="1 1 20%" bgcolor={theme.palette.primary[400]} p="16px" borderRadius="4px" height="75vh" display="flex" flexDirection="column">
+      <Box
+        flex="1 1 20%"
+        bgcolor={theme.palette.primary[400]}
+        p="16px"
+        borderRadius="4px"
+        height="75vh"
+        display="flex"
+        flexDirection="column"
+      >
         <Typography variant="h5">Events</Typography>
-        <List sx={{
-          overflow: "auto",
-          flex:"1"
-        }}>
+        <List
+          sx={{
+            overflow: 'auto',
+            flex: '1',
+          }}
+        >
           {currentEvents.map((event) => (
-            <ListItem key={event.id} sx={{
-              backgroundColor: theme.palette.greenAccent[500],
-              margin: "8px 0",
-              borderRadius: "2px",
-            }}>
+            <ListItem
+              key={event.id}
+              sx={{
+                backgroundColor: theme.palette.greenAccent[500],
+                margin: '8px 0',
+                borderRadius: '2px',
+              }}
+            >
               <ListItemText
-                  primary={event.title}
-                  secondary={
-                    <Typography>
-                      {formatDate(event.start, {
-                        year: "numeric",
-                        month: "short",
-                        day: "numeric",
-                      })}
-                    </Typography>
-                  }
-                />
+                primary={event.title}
+                secondary={
+                  <Typography>
+                    {formatDate(event.start, {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    })}
+                  </Typography>
+                }
+              />
             </ListItem>
           ))}
         </List>
@@ -90,7 +105,12 @@ const Calendar = () => {
       <Box flex="1 1 80%">
         <FullCalendar
           height="75vh"
-          plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin, listPlugin]}
+          plugins={[
+            dayGridPlugin,
+            timeGridPlugin,
+            interactionPlugin,
+            listPlugin,
+          ]}
           initialView="dayGridMonth"
           headerToolbar={{
             left: 'prev,next today',
@@ -107,9 +127,9 @@ const Calendar = () => {
           initialEvents={currentEvents}
         />
       </Box>
-      {
-        isAddEventModalOpen && 
-        <AddEventModal open={isAddEventModalOpen} 
+      {isAddEventModalOpen && (
+        <AddEventModal
+          open={isAddEventModalOpen}
           onClose={() => {
             setIsAddEventModalOpen(false);
             setSelectedDate(null);
@@ -118,12 +138,13 @@ const Calendar = () => {
             confirm: {
               onClick: (title) => {
                 handleAddEvent(title);
-              }
-            }
-          }} 
+              },
+            },
+          }}
         />
-      }
-      <ConfirmDeleteEventModal open={isConfirmDeleteEventModalOpen} 
+      )}
+      <ConfirmDeleteEventModal
+        open={isConfirmDeleteEventModalOpen}
         onClose={() => {
           setIsConfirmDeleteEventModalOpen(false);
           setSelectedDate(null);
@@ -132,8 +153,8 @@ const Calendar = () => {
           confirm: {
             onClick: () => {
               handleDeleteEvent();
-            }
-          }
+            },
+          },
         }}
       />
     </Box>

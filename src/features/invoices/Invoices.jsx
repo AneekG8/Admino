@@ -26,11 +26,7 @@ const Invoices = () => {
       headerName: 'Cost',
       cellClassName: 'cost-column--cell',
       renderCell: ({ value }) => {
-        return (
-          <Typography>
-            $ {value}
-          </Typography>
-        );
+        return <Typography>$ {value}</Typography>;
       },
     },
     {
