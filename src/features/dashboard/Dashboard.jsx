@@ -169,7 +169,7 @@ const Dashboard = () => {
         </Typography>
         {mockTransactions.map((transaction, i) => (
           <Box
-            key={transaction.txId}
+            key={`${transaction.txId}-${i}`}
             display="flex"
             alignItems="center"
             justifyContent="space-between"

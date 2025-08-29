@@ -118,13 +118,6 @@ export const chartsRoutes = [
 ];
 
 export const routes = [
-  {
-    link: '/',
-    title: 'Dashboard',
-    subTitle: 'Welcome to your dashboard',
-    Icon: HomeOutlinedIcon,
-    Component: Dashboard,
-  },
   dashboardRoute,
   ...dataRoutes,
   ...pagesRoutes,

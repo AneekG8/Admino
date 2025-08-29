@@ -11,7 +11,7 @@ import { IconButton } from '@mui/material';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import { sideBarList } from './utils/sideBarList';
-
+import { useLocation } from 'react-router-dom';
 const NavItem = ({
   title,
   // eslint-disable-next-line no-unused-vars
@@ -22,6 +22,9 @@ const NavItem = ({
   menuItems,
 }) => {
   const theme = useTheme();
+  const location = useLocation();
+  const pathname = location.pathname;
+
   return isSubmenu ? (
     <>
       <Typography
@@ -40,6 +43,7 @@ const NavItem = ({
           key={item.title}
           href={item.link}
           icon={<item.Icon />}
+          active={pathname === item.link}
           rootStyles={{
             ...(!isSideBarCollapsed && {
               paddingLeft: '10%',
@@ -63,6 +67,7 @@ const NavItem = ({
     <MenuItem
       href={link}
       icon={<Icon />}
+      active={pathname === link}
       rootStyles={{
         ...(!isSideBarCollapsed && {
           paddingLeft: '10%',
